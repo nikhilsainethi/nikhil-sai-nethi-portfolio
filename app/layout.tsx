@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { InfrastructureShell } from "@/components/infrastructure/InfrastructureShell";
-import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { SiteFrame } from "@/components/SiteFrame";
+import { createPageMetadata, siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import { defaultThemeMode, getThemeInitializationScript } from "@/lib/theme";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
+  preload: false, // the walk opens the site and does not need it at first
   display: "swap",
   weight: ["300", "400", "500", "600", "700"],
   fallback: ["system-ui", "sans-serif"],
@@ -16,6 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  preload: false,
   display: "swap",
   weight: ["400", "500", "600"],
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
@@ -23,24 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: siteTitle,
-  description: siteDescription,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: "/",
-    siteName: siteTitle,
-    locale: "en_US",
-    type: "website",
-    images: [`${siteUrl}social-preview.png`],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: [`${siteUrl}social-preview.png`],
-  },
+  ...createPageMetadata({ title: siteTitle, description: siteDescription, path: "/" }),
 };
 
 export default function RootLayout({
@@ -57,7 +42,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{ __html: getThemeInitializationScript() }}
         />
-        <InfrastructureShell>{children}</InfrastructureShell>
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

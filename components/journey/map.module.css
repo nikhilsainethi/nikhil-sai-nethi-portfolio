@@ -1,0 +1,226 @@
+/* One map in three skins. The trail and the stops are the same in all of them. */
+.map {
+  --ink: #fff;
+  --soft: rgb(255 255 255 / 0.8);
+  --trail: #fff;
+  --walked: #fff;
+  --spot: transparent;
+  --spot-here: #fff;
+  --ink-here: #000;
+  width: min(27rem, 100vw - 1.5rem);
+  max-width: none;
+  height: min(47rem, 100dvh - 1.5rem);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+.map::backdrop {
+  background: rgb(8 12 9 / 0.62);
+}
+.map[open] {
+  animation: arrive 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(1.5rem) scale(0.98);
+    opacity: 0;
+  }
+}
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.1rem 0.4rem 1.5rem;
+}
+.top h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.top button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.stops {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(7, minmax(4.7rem, 1fr));
+  margin: 0;
+  padding: 0 0 0.6rem;
+  list-style: none;
+}
+.trail {
+  position: absolute;
+  inset: 0 0 0.6rem;
+  width: 100%;
+  height: calc(100% - 0.6rem);
+}
+.trail path {
+  fill: none;
+  stroke: var(--trail);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+.trail path[data-walked] {
+  stroke: var(--walked);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+.stops li {
+  position: relative;
+  display: flex;
+}
+.stops a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.2rem 1rem 0.2rem calc(var(--across) - 1.5rem);
+  color: inherit;
+  line-height: 1.25;
+}
+.drawing {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--spot);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stops strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.where {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--soft);
+}
+.here {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--walked);
+}
+.stops a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.stops a:hover .drawing {
+  background: var(--spot-here);
+  stroke: var(--ink-here);
+}
+.stops a[aria-current] .drawing {
+  border-color: var(--spot-here);
+  background: var(--spot-here);
+  stroke: var(--ink-here);
+}
+.map :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+/* A folded sheet that has been in a pocket for a while. */
+.map[data-skin="paper"] {
+  --ink: #33230f;
+  --soft: #55401f;
+  --trail: #8a6a3a;
+  --walked: #9c2415;
+  --spot: #e6d6b0;
+  --spot-here: #9c2415;
+  --ink-here: #fff4da;
+}
+.map[data-skin="paper"] .sheet {
+  border-radius: 0.2rem;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1.6rem), rgb(80 50 10 / 0.17) 50%, rgb(255 250 230 / 0.42) calc(50% + 2px), transparent calc(50% + 1.8rem)),
+    linear-gradient(transparent calc(33.3% - 1.2rem), rgb(80 50 10 / 0.15) 33.3%, rgb(255 250 230 / 0.42) calc(33.3% + 2px), transparent calc(33.3% + 1.6rem)),
+    linear-gradient(transparent calc(66.6% - 1.2rem), rgb(80 50 10 / 0.15) 66.6%, rgb(255 250 230 / 0.42) calc(66.6% + 2px), transparent calc(66.6% + 1.6rem)),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(110 70 20 / 0.34)),
+    #ddc99b;
+  box-shadow: 0 1.4rem 3.4rem rgb(0 0 0 / 0.6);
+}
+
+/* The phone from Bangalore. */
+.map[data-skin="phone"] {
+  --trail: #7fa3aa;
+  --walked: #93fbe5;
+  --spot: #0d3640;
+  --spot-here: #93fbe5;
+  --ink-here: #06212a;
+}
+.map[data-skin="phone"] .sheet {
+  border: 0.7rem solid #0b0f12;
+  border-radius: 2.7rem;
+  background:
+    repeating-linear-gradient(24deg, transparent 0 4.6rem, rgb(147 251 229 / 0.06) 4.6rem 5rem),
+    repeating-linear-gradient(-58deg, transparent 0 6.2rem, rgb(147 251 229 / 0.06) 6.2rem 6.5rem),
+    #092a34;
+  box-shadow: 0 0 0 2px #39464c, 0 1.4rem 3.4rem rgb(0 0 0 / 0.6);
+}
+
+/* Drawn in the air. */
+.map[data-skin="display"] {
+  --ink: #d9fffb;
+  --soft: #a9d8dc;
+  --trail: #5ca7b4;
+  --walked: #84f7ec;
+  --spot: rgb(12 14 43 / 0.9);
+  --spot-here: #84f7ec;
+  --ink-here: #0c0e2b;
+}
+.map[data-skin="display"]::backdrop {
+  background: rgb(6 8 28 / 0.78);
+}
+.map[data-skin="display"] .sheet {
+  background:
+    linear-gradient(#84f7ec 0 0) 0 0 / 2.4rem 3px, linear-gradient(#84f7ec 0 0) 0 0 / 3px 2.4rem,
+    linear-gradient(#84f7ec 0 0) 100% 0 / 2.4rem 3px, linear-gradient(#84f7ec 0 0) 100% 0 / 3px 2.4rem,
+    linear-gradient(#84f7ec 0 0) 0 100% / 2.4rem 3px, linear-gradient(#84f7ec 0 0) 0 100% / 3px 2.4rem,
+    linear-gradient(#84f7ec 0 0) 100% 100% / 2.4rem 3px, linear-gradient(#84f7ec 0 0) 100% 100% / 3px 2.4rem,
+    repeating-linear-gradient(transparent 0 3px, rgb(132 247 236 / 0.045) 3px 4px),
+    rgb(12 14 43 / 0.72);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+.map[data-skin="display"] .drawing {
+  border-color: #84f7ec;
+  filter: drop-shadow(0 0 0.5rem rgb(132 247 236 / 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map[open] {
+    animation: none;
+  }
+}

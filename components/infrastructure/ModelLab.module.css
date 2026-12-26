@@ -1,3 +1,7 @@
+/* The lab lays itself out for the space it gets: a page or a panel. */
+.lab {
+  container: lab / inline-size;
+}
 .section { max-width: 1400px; margin: 0 auto; padding: 0; color: var(--infra-text, #f0f1eb); scroll-margin-top: 0; }
 .section button, .section select { font: inherit; }
 .section button { cursor: pointer; }
@@ -142,7 +146,7 @@
 .sectionFootnote > span { font-size: 8px; letter-spacing: .05em; flex-shrink: 0; padding-top: 2px; }
 .sectionFootnote > p { max-width: 470px; text-align: right; margin: 0; font-size: 10px; line-height: 1.6; }
 .section[data-motion="false"] *, .section[data-motion="false"] *::before { transition: none !important; }
-@media (max-width: 1050px) {
+@container lab (max-width: 1050px) {
   .workspace { grid-template-columns: minmax(0, 1fr) 238px; }
   .platformButton { gap: 6px; padding: 10px; }
   .platformButton > span { font-size: 10px; }
@@ -151,7 +155,7 @@
   .wideNode .nodeText { display: block; }
   .wideNode .nodeId { margin-top: 5px; }
 }
-@media (max-width: 760px) {
+@container lab (max-width: 760px) {
   .sectionHeading { gap: 30px; align-items: start; }
   .sectionHeading h2 { font-size: 48px; }
   .intro { max-width: 260px; padding-top: 31px; }
@@ -174,7 +178,7 @@
   .platformButton { flex: 1; justify-content: center; }
   .panelHeading { font-size: 9px; }
 }
-@media (max-width: 540px) {
+@container lab (max-width: 540px) {
   .sectionHeading { display: block; margin-bottom: 30px; }
   .sectionHeading h2 { font-size: 47px; }
   .eyebrow { font-size: 9px; margin-bottom: 19px; }
@@ -240,4 +244,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .section *, .section *::before { transition: none !important; animation: none !important; }
+}
+
+/* Inside a panel, which has its own title and margins. */
+.section[data-embedded] {
+  width: 100%;
+  margin: 0;
+  zoom: 1.12; /* its small print was sized for a full page */
+}
+.section[data-embedded] .intro {
+  max-width: 36rem;
+  padding: 0;
 }

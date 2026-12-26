@@ -3,6 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValue } from "framer-motion";
+import {
+  CASE_STUDIES,
+  CERTIFICATIONS,
+  CONTACT,
+  EDUCATION,
+  HISTORY,
+  PROFILE,
+  TOOLKIT,
+  TOOLKIT_LINE,
+} from "@/lib/career";
 import { heroPortraitPath, resumePath } from "@/lib/site";
 import { useInfrastructureMotion } from "./InfrastructureShell";
 import { CinematicHero } from "./CinematicHero";
@@ -14,86 +24,10 @@ import { ObservabilityLab } from "./ObservabilityLab";
 export { CinematicHero as HeroSection } from "./CinematicHero";
 
 const projects = [
-  {
-    id: "01",
-    category: "SYSTEMS & NETWORKING",
-    company: "NOKIA",
-    title: "Where software meets the wire.",
-    description:
-      "Hardware-facing APIs, network diagnostics, and subsystem integration on a Front Haul Gateway platform.",
-    tags: ["Broadcom C APIs", "Python", "Layer 2/3"],
-    diagram: ["C APIs", "Python tooling", "Subsystem tests"],
-    challenge:
-      "Working across the hardware/software boundary means failures can surface in interfaces, packet paths, or the environment around them.",
-    contribution:
-      "Built Python wrappers across hundreds of Broadcom C APIs and CPRI communication paths. Debugged Layer 2/3 issues with packet analysis, tcpdump, MTR, and kernel logs, and used Docker and Kubernetes for subsystem integration testing.",
-    tradeoff:
-      "Model only the detail a consumer needs; additional fidelity also adds maintenance and validation cost.",
-    lesson: "From hardware symptoms to useful evidence",
-    takeaway:
-      "Component identity, interfaces, and relationships make a complex system easier to inspect. This experience is the hardware-facing foundation I bring to platform work.",
-  },
-  {
-    id: "02",
-    category: "OBSERVABILITY & PRODUCTION RELIABILITY",
-    company: "MOODY’S",
-    title: "From signals to a response.",
-    description:
-      "Built SLI/SLO dashboards, alert rules, structured logs, and distributed traces. Supported production on-call for Linux services and Amazon EKS.",
-    tags: ["OpenTelemetry", "Prometheus / Grafana", "Datadog", "Amazon EKS"],
-    diagram: [
-      "Instrument & observe",
-      "Diagnose & respond",
-      "Runbooks & learning",
-    ],
-    challenge:
-      "Keeping production services understandable requires signals that connect a symptom to the system behind it.",
-    contribution:
-      "Supported production on-call, incident response, root-cause analysis, runbooks, and blameless postmortems. Built SLI/SLO dashboards, alert rules, structured logs, and distributed traces with Prometheus, Grafana, Datadog, and OpenTelemetry.",
-    tradeoff:
-      "More telemetry is not always more clarity. Signals need a clear owner and an actionable path from detection to diagnosis.",
-    lesson: "What I bring to observability infrastructure",
-    takeaway:
-      "A service needs both a clear contract and a way to understand when that contract is not being met. Operational feedback belongs in the engineering loop.",
-  },
-  {
-    id: "03",
-    category: "DEVELOPER EXPERIENCE",
-    company: "MOODY’S",
-    title: "Make troubleshooting knowledge accessible.",
-    description:
-      "Internal retrieval and LLM observability workflows for grounded triage steps, incident summaries, and engineering documentation.",
-    tags: ["pgvector", "Hybrid retrieval", "LangChain"],
-    diagram: ["Engineering question", "Retrieve + rerank", "Grounded answer"],
-    challenge:
-      "Keyword search struggles with technical context and terminology spread across engineering documentation.",
-    contribution:
-      "Built an internal RAG search engine over Confluence using pgvector, hybrid retrieval, HyDE, reciprocal rank fusion, and reranking. Added LLM observability and troubleshooting workflows with LangChain, LangSmith, and OpenTelemetry.",
-    tradeoff:
-      "Retrieval quality, latency, and traceability need to be considered together when a tool sits inside an engineering workflow.",
-    lesson: "The connection to model consumers",
-    takeaway:
-      "Useful infrastructure meets people where they work. Clear tools, inspectable results, and feedback from consumers shape the platform around real use cases.",
-  },
-  {
-    id: "04",
-    category: "CLOUD WORKFLOWS",
-    company: "VERISK",
-    title: "Move the system. Keep the confidence.",
-    description:
-      "Cloud migration workflows backed by unit and integration testing.",
-    tags: ["AWS", "C#", "Step Functions"],
-    diagram: ["Legacy application", "Cloud workflow", "Integration tests"],
-    challenge:
-      "Migrating an application changes its environment and dependencies. Confidence depends on testing the connections as well as the individual pieces.",
-    contribution:
-      "Contributed to a legacy application migration using S3, Lambda, CloudWatch, DynamoDB, SQS, Step Functions, and Redshift with C#. Added unit and integration tests while working with cross-functional teams to strengthen migration workflows.",
-    tradeoff:
-      "Managed services reduce operational work but introduce boundaries that need explicit failure handling and integration tests.",
-    lesson: "The connection to a modeling ecosystem",
-    takeaway:
-      "A platform is a network of contracts. Testing how its components work together helps consumers depend on the system as it evolves.",
-  },
+  { id: "01", ...CASE_STUDIES.nokia },
+  { id: "02", ...CASE_STUDIES.observability },
+  { id: "03", ...CASE_STUDIES.search },
+  { id: "04", ...CASE_STUDIES.verisk },
 ];
 
 function CaseStudyBody({ project: p }: { project: (typeof projects)[number] }) {
@@ -171,7 +105,7 @@ export function WorkSection() {
                 <span className="infra-project-index">/0{index + 1}</span>
                 <div className="infra-project-summary">
                   <span className="infra-eyebrow">
-                    {p.category} <span>· {p.company}</span>
+                    {p.category.toUpperCase()} <span>· {p.company.toUpperCase()}</span>
                   </span>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
@@ -219,66 +153,6 @@ export function WorkSection() {
   );
 }
 
-const history = [
-  {
-    company: "Google",
-    role: "Platform Infrastructure Engineer",
-    date: "SEP 2026 — PRESENT",
-    description:
-      "Infrastructure deployments for UHM-M models for NPI.",
-    current: true,
-  },
-  {
-    company: "Moody’s Corporation",
-    role: "Software Engineer",
-    date: "AUG 2024 — 2026",
-    description:
-      "SLI/SLO dashboards, distributed tracing, structured logs, alerting, and production incident response on Linux and Amazon EKS.",
-  },
-  {
-    company: "Verisk Analytics",
-    role: "Software Development Co-op",
-    date: "SEP — DEC 2023",
-    description:
-      "AWS migration workflows, C#, and unit and integration testing.",
-  },
-  {
-    company: "Nokia",
-    role: "Software Engineer",
-    date: "SEP 2020 — DEC 2021",
-    description:
-      "Hardware-facing APIs, Layer 2/3 diagnostics, and subsystem integration.",
-  },
-];
-const capabilities = [
-  {
-    label: "Platform foundations",
-    items: ["Linux", "Kubernetes", "AWS / EKS", "Docker", "Terraform"],
-  },
-  {
-    label: "Observability & monitoring",
-    items: [
-      "OpenTelemetry",
-      "Prometheus",
-      "Grafana",
-      "Datadog",
-      "SLI / SLO dashboards",
-      "Incident response",
-    ],
-  },
-  {
-    label: "Software & data",
-    items: [
-      "Python",
-      "TypeScript",
-      "Java",
-      "Bash / SQL",
-      "PostgreSQL",
-      "Kafka / Redis",
-    ],
-  },
-];
-
 export function AboutSection() {
   return (
     <section
@@ -314,9 +188,7 @@ export function AboutSection() {
             </div>
           </div>
           <p>
-            I like turning a confusing production symptom into something an
-            engineer can investigate. Good instrumentation, useful alerts, and
-            clear runbooks make complex systems easier to operate.
+            {PROFILE}
           </p>
           <a
             className="infra-text-link"
@@ -328,7 +200,7 @@ export function AboutSection() {
           </a>
         </div>
         <div className="infra-timeline" id="experience">
-          {history.map((h, i) => (
+          {HISTORY.map((h, i) => (
             <article
               key={h.company}
               className={h.current ? "is-current" : ""}
@@ -337,7 +209,7 @@ export function AboutSection() {
                 <span>{h.current ? "●" : `0${i}`}</span>
               </div>
               <div>
-                <span className="infra-eyebrow">{h.date}</span>
+                <span className="infra-eyebrow">{h.when.toUpperCase()}</span>
                 <h3>{h.company}</h3>
                 <h4>{h.role}</h4>
                 <p>{h.description}</p>
@@ -346,16 +218,13 @@ export function AboutSection() {
           ))}
           <div className="infra-education">
             <span className="infra-eyebrow">EDUCATION</span>
-            <p>
-              <strong>MS, Computer Science</strong>
-              <br />
-              California State University, East Bay · 2022–2023
-            </p>
-            <p>
-              <strong>B.Tech</strong>
-              <br />
-              Vellore Institute of Technology · 2016–2021
-            </p>
+            {EDUCATION.map((e) => (
+              <p key={e.degree}>
+                <strong>{e.degree}</strong>
+                <br />
+                {e.school} · {e.years}
+              </p>
+            ))}
           </div>
         </div>
       </div>
@@ -370,11 +239,11 @@ export function CapabilitiesSection() {
       <div className="infra-capability-heading">
         <span className="infra-eyebrow">THE TOOLKIT</span>
         <span>
-          Tools are useful. Understanding how they fit together matters more.
+          {TOOLKIT_LINE}
         </span>
       </div>
       <div className="infra-capability-grid">
-        {capabilities.map((c, i) => (
+        {TOOLKIT.map((c, i) => (
           <div key={c.label}>
             <span className="infra-capability-icon" aria-hidden="true">
               {["⌘", "⌁", "⟨/⟩"][i]}
@@ -386,30 +255,12 @@ export function CapabilitiesSection() {
       </div>
       <div className="infra-credentials">
         <span className="infra-eyebrow">CREDENTIALS</span>
-        <a
-          href="https://www.credly.com/badges/55e7e691-b5df-4be7-87f4-da042a70b5b2"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <strong>CKA</strong>
-          <span>Certified Kubernetes Administrator</span>↗
-        </a>
-        <a
-          href="https://www.credly.com/badges/2ef43aed-5ff7-46da-acb9-bab22d26b784"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <strong>AWS</strong>
-          <span>Developer – Associate</span>↗
-        </a>
-        <a
-          href="https://www.credly.com/badges/5d44ead0-d834-459c-9431-4c8546c665c8"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <strong>CCNA</strong>
-          <span>Cisco Certified Network Associate</span>↗
-        </a>
+        {CERTIFICATIONS.map((c) => (
+          <a key={c.short} href={c.href} target="_blank" rel="noreferrer">
+            <strong>{c.short}</strong>
+            <span>{c.name}</span>↗
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -436,7 +287,7 @@ export function ContactSection() {
             something <em>solid.</em>
           </h2>
           <a
-            href="mailto:nikhilsainethi@gmail.com"
+            href={`mailto:${CONTACT.email}`}
             className="infra-contact-arrow"
             aria-label="Email Nikhil Sai Nethi"
           >
@@ -444,19 +295,19 @@ export function ContactSection() {
           </a>
         </div>
         <div className="infra-contact-bottom">
-          <a href="mailto:nikhilsainethi@gmail.com">
-            nikhilsainethi@gmail.com <span>↗</span>
+          <a href={`mailto:${CONTACT.email}`}>
+            {CONTACT.email} <span>↗</span>
           </a>
           <div>
             <a
-              href="https://github.com/nikhilsainethi"
+              href={CONTACT.github}
               target="_blank"
               rel="noreferrer"
             >
               GitHub ↗
             </a>
             <a
-              href="https://www.linkedin.com/in/nikhilsai/"
+              href={CONTACT.linkedin}
               target="_blank"
               rel="noreferrer"
             >

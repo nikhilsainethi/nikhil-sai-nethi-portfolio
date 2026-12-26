@@ -1,3 +1,7 @@
+/* The lab lays itself out for the space it gets: a page or a panel. */
+.lab {
+  container: lab / inline-size;
+}
 .section {
   width: min(1360px, 88%);
   margin: 110px auto 0;
@@ -669,7 +673,7 @@
 .section[data-motion="false"] * {
   transition: none !important;
 }
-@media (max-width: 960px) {
+@container lab (max-width: 960px) {
   .intro {
     max-width: 310px;
   }
@@ -713,7 +717,7 @@
     display: none;
   }
 }
-@media (max-width: 660px) {
+@container lab (max-width: 660px) {
   .section {
     width: 90%;
     margin-top: 78px;
@@ -953,7 +957,7 @@
     font-size: 9px;
   }
 }
-@media (max-width: 380px) {
+@container lab (max-width: 380px) {
   .metrics {
     display: block;
   }
@@ -1026,4 +1030,15 @@
   .section * {
     transition: none !important;
   }
+}
+
+/* Inside a panel, which has its own title and margins. */
+.section[data-embedded] {
+  width: 100%;
+  margin: 0;
+  zoom: 1.12; /* its small print was sized for a full page */
+}
+.section[data-embedded] .intro {
+  max-width: 36rem;
+  padding: 0;
 }
