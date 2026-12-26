@@ -1,0 +1,199 @@
+/* One layout, four machines. Each place's computer is newer than the one before. */
+.computer {
+  --ink: #fff;
+  --screen: #111;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.screen {
+  flex: 1;
+  padding: 1.6rem 1.5rem 1.8rem;
+  background: var(--screen);
+  color: var(--ink);
+}
+.computer :is(h3, h4, p, ul) {
+  margin: 0;
+}
+.computer ul {
+  padding: 0;
+  list-style: none;
+}
+.role h3 {
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.role p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.text {
+  margin-top: 1.3rem !important;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+.work {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 1.7rem !important;
+}
+.work h4,
+.more h4 {
+  margin-bottom: 0.2rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.work p {
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+.more {
+  margin-top: 2rem;
+}
+.more ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.more button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+}
+.more button:hover {
+  background: var(--accent);
+  color: #0a0f0d;
+}
+
+/* Nokia, 2020: a rubber-edged computer for work outdoors. */
+.computer[data-age="field"] {
+  --screen:
+    repeating-linear-gradient(rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(#053537, #03191d);
+  --ink: #d6fff5;
+  padding: 0.95rem;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 0 0, #0b0e0d 2.6rem, transparent 2.65rem),
+    radial-gradient(circle at 100% 0, #0b0e0d 2.6rem, transparent 2.65rem),
+    radial-gradient(circle at 0 100%, #0b0e0d 2.6rem, transparent 2.65rem),
+    radial-gradient(circle at 100% 100%, #0b0e0d 2.6rem, transparent 2.65rem),
+    #2f3a35;
+}
+.computer[data-age="field"] .screen {
+  border-radius: 0.35rem;
+  box-shadow: inset 0 0 2.4rem rgb(0 0 0 / 0.6);
+}
+.computer[data-age="field"] :is(.command, .role p, .work h4) {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 1rem;
+}
+.command {
+  margin-bottom: 1.2rem !important;
+  color: var(--accent);
+}
+.command span {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+/* Verisk, 2023: a touch screen on a dock, in a steel case with a warning stripe. */
+.computer[data-age="dock"] {
+  --screen: linear-gradient(#12294a, #0b1830);
+  border: 0.7rem solid #59636c;
+  border-bottom-width: 0;
+  border-radius: 0.6rem;
+  background: #59636c;
+}
+.computer[data-age="dock"]::after {
+  content: "";
+  height: 1.5rem;
+  background: repeating-linear-gradient(-55deg, #e6a21a 0 1.2rem, #1c2024 1.2rem 2.4rem);
+  border-top: 0.7rem solid #59636c;
+  box-sizing: content-box;
+}
+.computer[data-age="dock"] .work li {
+  padding: 1rem 1.1rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.09);
+}
+.computer[data-age="dock"] .work {
+  gap: 0.8rem;
+}
+
+/* Moody's, 2024: a thin aluminium laptop. */
+.computer[data-age="laptop"] {
+  --screen: linear-gradient(#33160f, #1d0c08);
+  border: 0.32rem solid #c9ccd1;
+  border-bottom-width: 1.15rem;
+  border-radius: 0.95rem 0.95rem 0.5rem 0.5rem;
+  background: #1d0c08;
+}
+.computer[data-age="laptop"] .screen {
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+
+/* Google, 2026: no case at all, only lit glass. */
+.computer[data-age="glass"] {
+  --screen: linear-gradient(160deg, rgb(60 150 220 / 0.30), rgb(20 40 110 / 0.24) 60%, rgb(120 240 235 / 0.16));
+  flex: none;
+}
+.computer[data-age="glass"] .screen {
+  padding: 2.4rem 1.8rem 2.2rem;
+  border-radius: 0.25rem;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(150 245 255 / 0.65),
+    inset 0 0 3rem rgb(90 200 255 / 0.18),
+    0 0 3.4rem rgb(70 190 255 / 0.22);
+}
+.computer[data-age="glass"] .role h3 {
+  font-size: clamp(2.5rem, 6vw, 3.4rem);
+  line-height: 0.98;
+}
+.computer[data-age="glass"] .role p {
+  font-size: 1.3rem;
+}
+
+/* Lines arrive one after another, the way a screen draws them. */
+.computer[data-animated] :is(.role, .text, .work li, .more) {
+  animation: arrive 1ms linear calc(var(--start, 120ms) + var(--line) * 85ms) both;
+}
+.computer[data-animated][data-age="field"] {
+  --start: 720ms;
+}
+.computer[data-animated] .command span {
+  animation: type 620ms steps(var(--letters)) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes type {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(var(--letters) * 1ch);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .computer[data-animated] :is(.role, .text, .work li, .more, .command span) {
+    animation: none;
+  }
+}

@@ -26,8 +26,11 @@ type SignalView = (typeof views)[number];
 
 export function ObservabilityLab({
   motionEnabled = true,
+  embedded = false,
 }: {
   motionEnabled?: boolean;
+  /** In a panel that already has a title. */
+  embedded?: boolean;
 }) {
   const siteMotion = useInfrastructureMotion();
   const reducedMotion = useSystemReducedMotion();
@@ -68,21 +71,26 @@ export function ObservabilityLab({
   }
 
   return (
+    <div className={styles.lab}>
     <section
-      id="observability-lab"
-      data-world-anchor="lab"
+      id={embedded ? undefined : "observability-lab"}
+      data-world-anchor={embedded ? undefined : "lab"}
+      data-embedded={embedded || undefined}
       className={styles.section}
-      aria-labelledby="signal-lab-title"
+      aria-label={embedded ? "Signal lab" : undefined}
+      aria-labelledby={embedded ? undefined : "signal-lab-title"}
       data-motion={animate}
     >
       <div className={styles.heading}>
-        <div>
-          <p className={styles.eyebrow}>03 / INTERACTIVE SIGNAL LAB</p>
-          <h2 id="signal-lab-title">
-            Follow the signal.
-            <br /> <span>Find the cause.</span>
-          </h2>
-        </div>
+        {!embedded && (
+          <div>
+            <p className={styles.eyebrow}>03 / INTERACTIVE SIGNAL LAB</p>
+            <h2 id="signal-lab-title">
+              Follow the signal.
+              <br /> <span>Find the cause.</span>
+            </h2>
+          </div>
+        )}
         <div className={styles.intro}>
           <p>
             A service gets slower. The dashboard notices. A trace shows where.
@@ -456,6 +464,7 @@ export function ObservabilityLab({
         </p>
       </div>
     </section>
+    </div>
   );
 }
 export default ObservabilityLab;

@@ -60,12 +60,12 @@ export function CubeMark({ className = "" }: { className?: string }) {
 }
 
 const links = [
-  { id: "work", label: "Experience" },
-  { id: "infrastructure-story", label: "Infrastructure" },
-  { id: "observability-lab", label: "Signal lab" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
-];
+  { id: "start", label: "The walk", href: "/" },
+  { id: "experience", label: "Experience", href: "/experience/" },
+  { id: "observability-lab", label: "Signal lab", href: "/#observability-lab" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+] as const;
 
 export function InfrastructureShell({
   children,
@@ -150,14 +150,14 @@ export function InfrastructureShell({
             <CubeMark />
             <span>
               NIKHIL SAI NETHI
-              <span className="infra-brand-sub">PLATFORM INFRASTRUCTURE</span>
+              <span className="infra-brand-sub">AI INFRASTRUCTURE</span>
             </span>
           </a>
           <nav className="infra-desktop-nav" aria-label="Primary navigation">
             {links.map((link) => (
               <a
                 key={link.id}
-                href={withBasePath(`/#${link.id}`)}
+                href={withBasePath(link.href)}
                 aria-current={active === link.id ? "location" : undefined}
               >
                 {active === link.id && (
@@ -242,7 +242,7 @@ export function InfrastructureShell({
                 {links.map((link, index) => (
                   <a
                     key={link.id}
-                    href={withBasePath(`/#${link.id}`)}
+                    href={withBasePath(link.href)}
                     onClick={() => setMenuOpen(false)}
                   >
                     <span className="infra-mono">0{index + 1}</span>
@@ -263,7 +263,7 @@ export function InfrastructureShell({
             aria-label="Navigation without JavaScript"
           >
             {links.map((link) => (
-              <a key={link.id} href={withBasePath(`/#${link.id}`)}>
+              <a key={link.id} href={withBasePath(link.href)}>
                 {link.label}
               </a>
             ))}

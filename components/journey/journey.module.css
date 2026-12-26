@@ -1,0 +1,602 @@
+/*
+ * The walk. With scripts on (the page's early script marks <html> before the first
+ * paint), pictures and text are fixed and the page is just a length to scroll.
+ * Without scripts, each place is a plain block with its picture behind the text.
+ */
+.walk {
+  position: relative;
+  min-height: 100svh;
+  background: var(--base);
+  color: #fff;
+  font-family: var(--font-national-park), "Avenir Next", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+:global(html):has(.walk) {
+  scroll-behavior: auto; /* going far is a cut under a veil, not a race past every place */
+  scroll-padding-top: 0;
+  background: var(--around, #161c14); /* phones show it around the page */
+}
+:global(body):has(.walk) {
+  background: #161c14;
+}
+
+/* Header ------------------------------------------------------------------ */
+.header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem clamp(1.1rem, 3.4vw, 3rem) 4rem;
+  pointer-events: none;
+  font-weight: 600;
+}
+.header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgb(8 12 9 / 0.76), rgb(8 12 9 / 0.71) 34%, rgb(8 12 9 / 0.44) 56%, rgb(8 12 9 / 0.14) 80%, transparent);
+  transition: opacity 200ms ease;
+}
+.header > *,
+.header nav > * {
+  pointer-events: auto;
+}
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 1.4vw, 1.1rem);
+}
+.header a,
+.header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.27em;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: #fff;
+  font: inherit;
+  white-space: nowrap;
+}
+.header a:hover,
+.header button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+.header button[aria-pressed="true"]:not(:disabled) {
+  background: rgb(255 255 255 / 0.18);
+}
+.header .resume {
+  padding: 0 1rem;
+  background: var(--accent);
+  color: #14190f;
+}
+.name {
+  margin-left: -0.7rem;
+}
+.walk a:focus-visible,
+.walk button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #10150d;
+}
+
+/* Places ------------------------------------------------------------------ */
+.walk > :global(#main) {
+  isolation: auto; /* the site's pages isolate it, which would keep the labels under the header's shade */
+}
+.place {
+  position: relative;
+}
+.still {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  object-position: 47% 85%;
+}
+.canvas {
+  display: none;
+}
+.stop {
+  position: absolute;
+  top: 0;
+}
+.words {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  max-width: 36rem;
+  padding: 0 1rem clamp(1.6rem, 5vh, 3.4rem) clamp(1.1rem, 3.4vw, 3rem);
+}
+/* Without scripts, each picture stays put while its text scrolls over it, starting on the same screen. */
+:global(html:not([data-webgl])) .place > .words:first-of-type {
+  margin-top: -100svh;
+}
+.words::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto auto 0 0;
+  width: min(100vw, 62rem);
+  height: min(44rem, 88svh);
+  background: radial-gradient(
+    ellipse 100% 100% at 0% 100%,
+    color-mix(in srgb, var(--base) 94%, transparent) 0%,
+    color-mix(in srgb, var(--base) 86%, transparent) 42%,
+    color-mix(in srgb, var(--base) 46%, transparent) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.words p {
+  max-width: 27rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+.together {
+  display: inline-block;
+}
+.portrait {
+  width: 7.5rem;
+  height: 9rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.words .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  max-width: none;
+  margin-top: 0.4rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.links a:hover {
+  color: #fff;
+}
+.veil {
+  display: none;
+}
+.words h1,
+.words h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.big {
+  display: block;
+  font-size: clamp(3.5rem, 7.6vw, 7.25rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.028em;
+}
+.role {
+  display: block;
+  margin: 1.15rem 0 0.35rem;
+  font-size: clamp(1.2rem, 1.75vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.words h2 {
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.words:is([data-words="intro"], [data-words="about"]) {
+  max-width: 42rem;
+}
+/* The view is wider at the end, so the explorer is nearer the text. */
+.words:is([data-words="about"], [data-words="contact"])::before {
+  width: min(100vw, 50rem);
+}
+/* Two lines each, and links under them. */
+.words:is([data-words="about"], [data-words="contact"]) h2 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(2.3rem, 4.1vw, 4rem);
+}
+.words[data-words="contact"] .links {
+  max-width: 22rem; /* two rows, clear of the bright ring the explorer walks over */
+}
+.words .where {
+  max-width: none;
+  margin: 0.9rem 0 0.3rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  color: var(--accent);
+}
+.plain {
+  position: relative;
+  margin: 0;
+  padding: 1rem clamp(1.1rem, 3.4vw, 3rem) 2rem;
+  background: var(--base);
+}
+
+/* The label on something that opens ---------------------------------------- */
+.mark {
+  display: none;
+}
+.walk .mark {
+  position: fixed;
+  z-index: 6; /* never under the header's shade; keepIn holds it below the buttons */
+  top: -1.375rem; /* so that moving it to a point puts its middle there */
+  left: -1.375rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  opacity: 0;
+}
+.dot {
+  position: absolute;
+  inset: 0;
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.3rem rgb(16 21 13 / 0.6), 0 0 0 0.42rem var(--accent);
+  transition: transform 160ms ease-out;
+}
+.label {
+  position: absolute;
+  bottom: calc(100% + 0.15rem);
+  left: 0.875rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(16 21 13 / 0.86);
+  white-space: nowrap;
+}
+/* The whole screen can be clicked, not only its dot. */
+.mark[data-main]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.1rem -1.6rem;
+}
+.mark[data-main] .label {
+  background: var(--accent);
+  color: #11160f;
+  font-weight: 700;
+}
+.mark[data-below] .label {
+  top: calc(100% + 0.15rem);
+  bottom: auto;
+}
+/* Over the smoke on the ridge while the signal lab has a fault. */
+.fire {
+  position: absolute;
+  left: -4.625rem;
+  top: -6.625rem;
+  width: 12rem;
+  height: 14rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 16% 22% at 50% 62%, rgb(255 240 190 / 0.95), transparent),
+    radial-gradient(ellipse 42% 46% at 50% 58%, rgb(255 120 30 / 0.8), rgb(255 70 10 / 0.35) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+.walk[data-burning] .fire {
+  opacity: 1;
+  animation: burn 2.6s ease-in-out infinite alternate;
+}
+@keyframes burn {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1.08, 1.14);
+  }
+}
+.mark[data-side="left"] .label {
+  right: 0.475rem;
+  left: auto;
+}
+.mark[data-side="middle"] .label {
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* Not on touch screens, where a finger that scrolls past would leave it underlined. */
+@media (hover: hover) {
+  .mark:hover .dot::before {
+    transform: scale(1.25);
+  }
+  .mark:hover .label {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+.walk .mark:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.mark:focus-visible .label {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* With scripts: fixed pictures and text over a long page --------------------- */
+:global(html[data-webgl]) .walk {
+  height: calc((var(--length) + 1) * 100svh);
+}
+:global(html[data-webgl]) .place {
+  position: static;
+}
+:global(html[data-webgl]) .stop {
+  top: calc(var(--at) * 100svh);
+}
+:global(html[data-webgl]) .still {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  opacity: 0;
+}
+:global(html[data-webgl]) [data-section="forest"] .still {
+  opacity: 1;
+}
+/* A picture is only downloaded and drawn when the walk is close to it. */
+:global(html[data-webgl]) .place:not([data-section="forest"], [data-near]) :is(.still, .portrait) {
+  display: none;
+}
+:global(html[data-webgl]) :is([data-section="across-the-ocean"], [data-section="cargo"], [data-section="lookout"], [data-section="machine-city"], [data-section="about"], [data-section="contact"]) .still {
+  z-index: 1; /* over the canvas */
+  background: var(--base);
+  color: transparent;
+}
+/* The films are drawn over their places' pictures, which show only until a film arrives. */
+:global(html[data-webgl]) .walk[data-mode="film"] .still {
+  z-index: 0;
+}
+:global(html[data-webgl]) .veil {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+:global(html[data-webgl]) .veil[data-on="true"] {
+  opacity: 1;
+  transition: none;
+}
+:global(html[data-webgl]) .walk[data-mode="stills"] .still {
+  transition: opacity 450ms ease;
+}
+:global(html[data-webgl]) .canvas {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  pointer-events: none;
+}
+:global(html[data-webgl]) .walk[data-mode="film"] .canvas {
+  opacity: 1;
+  transition: opacity 240ms ease;
+}
+:global(html[data-webgl]) .words {
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  min-height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+:global(html[data-webgl]) .words {
+  opacity: var(--shown, 0);
+}
+:global(html[data-webgl]) .words[data-words="intro"] {
+  opacity: var(--shown, 1);
+}
+:global(html[data-webgl]) .words[data-here] a {
+  pointer-events: auto;
+}
+:global(html[data-webgl]) .walk[data-mode="stills"] .words {
+  transition: opacity 300ms ease;
+}
+:global(html[data-webgl]) .mark {
+  display: block;
+}
+.needsScript {
+  display: none !important;
+}
+:global(html[data-webgl]) .needsScript {
+  display: inline-flex !important;
+}
+/* The name is already the biggest thing on the first screen. */
+:global(html[data-webgl]) .name {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+:global(html[data-webgl]) .walk[data-started="true"] .name,
+:global(html[data-webgl]) .name:focus-visible {
+  opacity: 1;
+}
+
+@media (max-aspect-ratio: 9999/10000) {
+  .still {
+    object-position: 36% 70%;
+  }
+  .words {
+    max-width: none;
+    padding-right: 1.1rem;
+  }
+  .words::before {
+    width: 100%;
+    height: calc(100% + 7rem);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--base) 62%, transparent) 5rem,
+      color-mix(in srgb, var(--base) 90%, transparent) 9rem
+    );
+  }
+  .words:is([data-words="about"], [data-words="contact"])::before {
+    width: 100%;
+  }
+  /* The photo needs no shade, and the explorer walks right beside it. */
+  .words[data-words="about"]::before {
+    height: calc(100% - 7.8rem);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--base) 66%, transparent) 2.4rem,
+      color-mix(in srgb, var(--base) 90%, transparent) 5rem
+    );
+  }
+  :global(html[data-webgl]) .walk .words {
+    right: 0; /* so the shade reaches both sides */
+    max-width: none;
+  }
+  /* Without scripts the text is a whole screen tall, and must not shade the whole picture. */
+  :global(html:not([data-webgl])) .words::before {
+    height: 23rem;
+  }
+  /* The name goes above the explorer, over the mist, so neither hides the other. */
+  .walk .words[data-words="intro"] {
+    justify-content: flex-start;
+    padding-top: 5.2rem;
+  }
+  :global(html[data-webgl]) .walk .words[data-words="intro"] {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    padding-bottom: 0;
+  }
+  :global(html[data-webgl]) .walk:not([data-started="true"]) .header::before {
+    opacity: 0; /* the name's own shade is enough here */
+  }
+  .words[data-words="intro"]::before {
+    inset: 0 0 auto;
+    height: 27rem;
+    background: linear-gradient(
+      color-mix(in srgb, var(--base) 92%, transparent),
+      color-mix(in srgb, var(--base) 84%, transparent) 11rem,
+      color-mix(in srgb, var(--base) 72%, transparent) 17rem,
+      color-mix(in srgb, var(--base) 34%, transparent) 22rem,
+      transparent
+    );
+  }
+}
+@media (max-width: 40rem) {
+  .header {
+    padding-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .header nav {
+    margin-left: auto;
+  }
+  .header nav {
+    gap: 0;
+  }
+  .header a,
+  .header button {
+    padding: 0 0.65rem;
+  }
+  .header .resume {
+    margin-left: 0.3rem;
+    padding: 0 0.85rem;
+  }
+  /* Still read out, only not shown. */
+  .extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .portrait {
+    width: 5rem;
+    height: 6rem;
+    margin-bottom: 1rem;
+  }
+  .words[data-words="about"]::before {
+    height: calc(100% - 4.4rem);
+  }
+  .header .name {
+    display: none;
+  }
+}
+/* The smallest phones: the text stays below the things that open. */
+@media (max-height: 44rem) and (max-aspect-ratio: 9999/10000) {
+  .words h2 {
+    font-size: 2.1rem;
+  }
+  .words .where {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+  .words p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  :global(html[data-webgl]) .walk .words {
+    padding-bottom: 1rem;
+  }
+}
+/* A phone on its side has room for one label. The others say what they are when you touch them, and inside the computer. */
+@media (max-height: 31rem) {
+  .mark:not([data-main]) .label {
+    opacity: 0;
+  }
+  .mark:not([data-main]):is(:hover, :focus-visible, :active) .label {
+    opacity: 1;
+  }
+}
+/* Nor is there room for the photo above the text. */
+@media (max-height: 31rem) {
+  .portrait,
+  :global(html[data-webgl]) .walk .portrait {
+    display: none;
+  }
+  .words h2 {
+    font-size: 2rem;
+  }
+  .words[data-words="about"] p {
+    max-width: 21rem; /* up to the explorer */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk[data-burning] .fire {
+    animation: none;
+  }
+  .dot::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>The sharing picture, 1200 by 630</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@600;800&display=block" />
+<style>
+  /* The explorer is in the same spot, on the same step, in both pictures, so one can continue the other. */
+  body {
+    --scale: 0.87; /* of the films' 1600 by 900 */
+    --top: 174px;
+    --join: 761px; /* the middle of the explorer */
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    color: #fff;
+    font-family: "National Park", sans-serif;
+  }
+  img {
+    position: absolute;
+    top: calc(var(--top) * var(--scale) * -1);
+    left: 0;
+    width: calc(1600px * var(--scale));
+  }
+  .city {
+    clip-path: inset(0 0 0 calc(var(--join) * var(--scale)));
+    filter: brightness(1.14) saturate(1.06);
+  }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: #0d1a0a;
+    mask-image:
+      linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.74) 30%, rgb(0 0 0 / 0.4) 43%, transparent 50%),
+      linear-gradient(#000 52%, transparent 74%);
+    mask-composite: intersect;
+  }
+  main {
+    position: absolute;
+    top: 54px;
+    left: 56px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 112px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.022em;
+  }
+  p {
+    margin: 22px 0 0;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+</style>
+<img src="../../public/journey/forest/wide/090.webp" alt="" />
+<img class="city" src="../../public/journey/machine-city/wide/018.webp" alt="" />
+<div class="shade"></div>
+<main>
+  <h1>Nikhil<br />Sai Nethi</h1>
+  <p>Software Engineer,<br />AI Infrastructure at Google</p>
+</main>

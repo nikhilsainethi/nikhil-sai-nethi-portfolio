@@ -44,3 +44,10 @@ next-env.d.ts
 # local tooling
 .claude/
 .playwright-mcp/
+
+# Blender scenes: scans, caches and renders
+/tools/blender/journey/.work*
+__pycache__/
+
+# iCloud's duplicate copies of generated pictures
+/public/journey/**/* [0-9].*

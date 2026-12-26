@@ -1,0 +1,286 @@
+/* The plain page: a trail guide to the same six places. Colours come from the forest, by day and by night. */
+.page {
+  --paper: #10160f;
+  --ink: #eef2ea;
+  --soft: #b9c4b4;
+  --line: #4d5a49;
+  --accent: #f3d587;
+  --on-accent: #14190f;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-national-park), "Avenir Next", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+:global(html[data-mode="light"]) .page {
+  --paper: #f7f9f5;
+  --ink: #1a231a;
+  --soft: #4c5a4c;
+  --line: #a3b19f;
+  --accent: #23603d;
+  --on-accent: #fff;
+}
+.page > :is(header, main) {
+  width: min(66rem, 100% - 2.4rem);
+  margin-inline: auto;
+}
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+.skip {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-5rem);
+}
+.skip:focus {
+  transform: none;
+}
+.header,
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.header {
+  justify-content: space-between;
+  padding: 1rem 0;
+  font-weight: 600;
+}
+.header :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+.header :is(a, button):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.header .walkLink {
+  margin-left: -0.9rem;
+}
+.header .resume {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Changing the theme needs a script. */
+:global(html:not([data-webgl])) .theme {
+  display: none;
+}
+
+.intro {
+  max-width: 44rem;
+  padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+.page :is(h1, h2, h3, p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+.page h1 {
+  font-size: clamp(3rem, 8.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.026em;
+}
+.page h2 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+}
+.page h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.role {
+  font-weight: 600;
+}
+.intro .role {
+  margin: 1.2rem 0 0.8rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.3;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8rem;
+}
+.intro .links {
+  margin-top: 0.8rem;
+}
+.links a,
+.certifications a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.links a:hover,
+.certifications a:hover {
+  color: var(--ink);
+}
+
+/* Newest first, with the trail running from picture to picture. */
+.stages {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stages > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 40rem);
+  gap: clamp(1.4rem, 4vw, 3rem);
+  padding-bottom: 3.6rem;
+}
+.stages > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: -1rem;
+  left: 8.4rem;
+  border-left: 4px dotted var(--line);
+}
+.picture {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  border-radius: 0.4rem;
+}
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.when {
+  color: var(--soft);
+}
+.when + p,
+.when + ul {
+  margin-top: 0.8rem;
+}
+.bullets {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.bullets li {
+  margin-top: 0.55rem;
+}
+.bullets li::marker {
+  color: var(--accent);
+}
+.study {
+  margin-top: 1rem;
+  border-top: 2px solid var(--line);
+}
+.study + .study {
+  margin-top: 0;
+}
+.study summary {
+  padding: 0.75rem 0;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.study summary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.study > article {
+  padding: 0.6rem 0 1.8rem;
+}
+
+.page main > section {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+.page main > section > h2 + p {
+  margin-top: 0.7rem;
+}
+.toolkit {
+  display: grid;
+  gap: 1.2rem 2.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 1.4rem 0 0;
+}
+.toolkit dt {
+  font-weight: 700;
+  color: var(--accent);
+}
+.toolkit dd {
+  margin: 0.2rem 0 0;
+}
+.certifications {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.certifications li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+.certifications span {
+  color: var(--soft);
+}
+.contact .links {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 52rem) {
+  .stages > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .stages > li:not(:last-child)::before {
+    display: none;
+  }
+  .picture img {
+    aspect-ratio: 2;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+}
+@media print {
+  .header,
+  .picture,
+  .study {
+    display: none;
+  }
+  .page {
+    --paper: #fff;
+    --ink: #000;
+    --soft: #333;
+    --accent: #000;
+  }
+  .stages > li {
+    display: block;
+    padding-bottom: 1.2rem;
+  }
+  .stages > li::before {
+    display: none;
+  }
+}

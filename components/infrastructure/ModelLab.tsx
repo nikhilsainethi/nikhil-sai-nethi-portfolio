@@ -32,7 +32,8 @@ function ComponentIcon({ kind }: { kind: EntityKind }) {
   );
 }
 
-export function ModelLab({ motionEnabled = true }: { motionEnabled?: boolean }) {
+/** `embedded` is for a panel that already has a title. */
+export function ModelLab({ motionEnabled = true, embedded = false }: { motionEnabled?: boolean; embedded?: boolean }) {
   const reducedMotion = useSystemReducedMotion();
   const animate = motionEnabled && !reducedMotion;
   const [model, setModel] = useState(() => createMachineModel("accelerator", "1.0"));
@@ -101,9 +102,10 @@ export function ModelLab({ motionEnabled = true }: { motionEnabled?: boolean }) 
   }
 
   return (
-    <section id="model-lab" className={styles.section} aria-labelledby="model-lab-title" data-motion={animate}>
+    <div className={styles.lab}>
+    <section id={embedded ? undefined : "model-lab"} data-embedded={embedded || undefined} className={styles.section} aria-label={embedded ? "Model lab" : undefined} aria-labelledby={embedded ? undefined : "model-lab-title"} data-motion={animate}>
       <div className={styles.sectionHeading}>
-        <div><p className={styles.eyebrow}><span />01 / INTERACTIVE MODEL LAB</p><h2 id="model-lab-title">Every machine.<br /> <span>A model.</span></h2></div>
+        {!embedded && <div><p className={styles.eyebrow}><span />01 / INTERACTIVE MODEL LAB</p><h2 id="model-lab-title">Every machine.<br /> <span>A model.</span></h2></div>}
         <div className={styles.intro}><p>Complex hardware. Clear relationships. Explore the model underneath a machine, then put its integrity to the test.</p><span className={styles.syntheticLabel}><span />Synthetic data · Runs in your browser</span></div>
       </div>
 
@@ -184,6 +186,7 @@ export function ModelLab({ motionEnabled = true }: { motionEnabled?: boolean }) 
       </div>
       <div className={styles.sectionFootnote}><span>MODEL → VALIDATE → EVOLVE</span><p>A personal exploration of hardware modeling. Synthetic configurations, independent of Google systems.</p></div>
     </section>
+    </div>
   );
 }
 
